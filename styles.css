@@ -165,7 +165,7 @@ p {
     cursor: pointer;
     backdrop-filter: blur(14px);
     text-decoration: none !important;
-    transition: all var(--transition-normal);
+    transition: border-color var(--transition-normal), background-color var(--transition-normal), color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
 }
 
 .btn-pill-primary:hover {
@@ -193,7 +193,7 @@ p {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     text-decoration: none !important;
-    transition: all var(--transition-normal);
+    transition: border-color var(--transition-normal), background-color var(--transition-normal), color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
 }
 
 .btn-pill-secondary:hover {
@@ -538,7 +538,7 @@ body.gsap-active .project-editorial-card {
     text-decoration: none !important;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-social-pill i {

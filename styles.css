@@ -179,21 +179,29 @@ p {
 .btn-pill-secondary {
     display: inline-flex;
     align-items: center;
-    padding: 0.8rem 1.7rem;
+    gap: 0.55rem;
+    padding: 0.8rem 1.6rem;
     border-radius: var(--radius-pill);
-    color: var(--text-secondary) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary) !important;
     font-size: 0.85rem;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 500;
     cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     text-decoration: none !important;
-    transition: all var(--transition-fast);
+    transition: all var(--transition-normal);
 }
 
 .btn-pill-secondary:hover {
     color: #ffffff !important;
+    border-color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.12);
     transform: translateY(-2px);
+    box-shadow: 0 4px 18px rgba(59, 130, 246, 0.18);
     text-decoration: none !important;
 }
 
@@ -494,30 +502,87 @@ body.gsap-active .project-editorial-card {
     margin-bottom: 2.5rem;
 }
 
+.hero-actions-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
 .hero-action-row {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.2rem;
     flex-wrap: wrap;
 }
 
-.social-mini-icons {
+/* Prominent Hero Social Badges (GitHub, LinkedIn, Instagram) */
+.hero-social-row {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-left: 0.5rem;
+    gap: 0.85rem;
+    flex-wrap: wrap;
 }
 
-.social-mini-icons a {
-    color: var(--text-muted);
-    font-size: 1.15rem;
+.hero-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e5e7eb !important;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     text-decoration: none !important;
-    transition: all var(--transition-fast);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.social-mini-icons a:hover {
-    color: var(--accent-blue);
+.hero-social-pill i {
+    font-size: 0.95rem;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.hero-social-pill.social-github i {
+    color: #f3f4f6;
+}
+
+.hero-social-pill.social-linkedin i {
+    color: #0077b5;
+}
+
+.hero-social-pill.social-instagram i {
+    color: #e1306c;
+}
+
+.hero-social-pill:hover {
+    color: #ffffff !important;
     transform: translateY(-2px);
+}
+
+.hero-social-pill:hover i {
+    transform: scale(1.15);
+}
+
+.hero-social-pill.social-github:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.1);
+}
+
+.hero-social-pill.social-linkedin:hover {
+    border-color: rgba(10, 102, 194, 0.6);
+    background: rgba(10, 102, 194, 0.18);
+    box-shadow: 0 4px 18px rgba(10, 102, 194, 0.25);
+}
+
+.hero-social-pill.social-instagram:hover {
+    border-color: rgba(225, 48, 108, 0.6);
+    background: rgba(225, 48, 108, 0.18);
+    box-shadow: 0 4px 18px rgba(225, 48, 108, 0.25);
 }
 
 /* Portrait Visual Frame (ZERO BLACK GAP, SILKY SMOOTH MOTION) */
@@ -1581,7 +1646,7 @@ body.gsap-active .project-editorial-card {
 /* Responsive */
 @media (max-width: 992px) {
     .hero-grid-container { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
-    .hero-greeting-tag, .hero-role-block, .hero-action-row { justify-content: center; }
+    .hero-greeting-tag, .hero-role-block, .hero-action-row, .hero-social-row { justify-content: center; }
     .hero-line-divider { margin: 0 auto 1.8rem auto; }
     .about-editorial-grid, .contact-editorial-layout { grid-template-columns: 1fr; gap: 3rem; }
     .timeline-row { grid-template-columns: 1fr; gap: 1rem; text-align: center; }

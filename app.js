@@ -241,8 +241,16 @@ function initNavbarAndScroll() {
     }
 
     if (backToTop) {
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (window.lenisInstance) {
+                window.lenisInstance.scrollTo(0, {
+                    duration: 1.6,
+                    easing: (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+                });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         });
     }
 }
@@ -253,27 +261,39 @@ function initNavbarAndScroll() {
 function initScrollRevealEngine() {
     // 1. Initialize Lenis Smooth Scrolling (if available)
     let lenis = null;
+    const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
     if (typeof Lenis !== 'undefined') {
         lenis = new Lenis({
-            duration: 1.15,
+            duration: 1.25,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             orientation: 'vertical',
             gestureOrientation: 'vertical',
             smoothWheel: true,
-            wheelMultiplier: 1.0,
-            touchMultiplier: 1.6,
+            wheelMultiplier: 0.95,
+            touchMultiplier: 1.5,
         });
         window.lenisInstance = lenis;
 
-        // Smoothly handle all internal anchor navigation links
+        // Smoothly handle all internal anchor navigation links with cinematic ease
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', (e) => {
                 const targetId = anchor.getAttribute('href');
-                if (targetId && targetId !== '#') {
+                if (targetId && targetId !== '#' && targetId.length > 1) {
                     const targetEl = document.querySelector(targetId);
                     if (targetEl) {
                         e.preventDefault();
-                        lenis.scrollTo(targetEl, { offset: -70, duration: 1.2 });
+                        const startY = window.scrollY || window.pageYOffset;
+                        const targetY = targetEl.getBoundingClientRect().top + startY - 75;
+                        const distance = Math.abs(targetY - startY);
+                        // Gentle, cinematic duration calculated dynamically based on distance (1.3s to 1.85s)
+                        const duration = Math.min(1.85, Math.max(1.3, 1.1 + (distance / 4500) * 0.75));
+
+                        lenis.scrollTo(targetEl, {
+                            offset: -75,
+                            duration: duration,
+                            easing: easeInOutCubic
+                        });
                     }
                 }
             });
@@ -283,9 +303,27 @@ function initScrollRevealEngine() {
         if (backToTopBtn) {
             backToTopBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                lenis.scrollTo(0, { duration: 1.2 });
+                lenis.scrollTo(0, {
+                    duration: 1.6,
+                    easing: easeInOutCubic
+                });
             });
         }
+    } else {
+        // Fallback smooth scroll navigation when Lenis is not loaded
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const targetId = anchor.getAttribute('href');
+                if (targetId && targetId !== '#' && targetId.length > 1) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const targetY = targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 75;
+                        smoothScrollFallback(targetY, 1500, easeInOutCubic);
+                    }
+                }
+            });
+        });
     }
 
     // 2. Check GSAP and ScrollTrigger availability
@@ -313,18 +351,18 @@ function initScrollRevealEngine() {
 
         const greetingTag = heroSection.querySelector('.hero-greeting-tag');
         const nameHeading = heroSection.querySelector('.hero-name-heading');
-        const subtitle = heroSection.querySelector('.hero-subtitle-container');
-        const bio = heroSection.querySelector('.hero-editorial-bio');
-        const actions = heroSection.querySelectorAll('.hero-actions-group .btn-pill-primary, .hero-actions-group .btn-pill-secondary');
-        const socials = heroSection.querySelectorAll('.social-mini-icons a');
+        const divider = heroSection.querySelector('.hero-line-divider');
+        const bio = heroSection.querySelector('.hero-bio-lead');
+        const actionBtns = heroSection.querySelectorAll('.hero-action-row a');
+        const socialPills = heroSection.querySelectorAll('.hero-social-row .hero-social-pill');
         const portrait = heroSection.querySelector('.portrait-card');
 
         if (greetingTag) heroTl.from(greetingTag, { y: -16, opacity: 0, duration: 0.6, ease: 'power2.out' });
         if (nameHeading) heroTl.from(nameHeading, { y: 35, opacity: 0, filter: 'blur(8px)', duration: 0.9, ease: 'power3.out' }, '-=0.35');
-        if (subtitle) heroTl.from(subtitle, { y: 20, opacity: 0, duration: 0.7, ease: 'power2.out' }, '-=0.5');
+        if (divider) heroTl.from(divider, { scaleX: 0, transformOrigin: 'left center', duration: 0.6, ease: 'power2.out' }, '-=0.5');
         if (bio) heroTl.from(bio, { y: 20, opacity: 0, duration: 0.7, ease: 'power2.out' }, '-=0.45');
-        if (actions.length) heroTl.from(actions, { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(1.3)' }, '-=0.4');
-        if (socials.length) heroTl.from(socials, { y: 15, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' }, '-=0.3');
+        if (actionBtns.length) heroTl.from(actionBtns, { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'back.out(1.2)' }, '-=0.4');
+        if (socialPills.length) heroTl.from(socialPills, { y: 15, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' }, '-=0.3');
         if (portrait) heroTl.from(portrait, { x: 45, opacity: 0, duration: 1.0, ease: 'power3.out' }, '-=0.8');
     }
 
@@ -596,6 +634,25 @@ function initIntersectionObserverFallback() {
     }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
 
     revealElements.forEach(el => observer.observe(el));
+}
+
+// Fallback smooth scroll animation using requestAnimationFrame and easeInOutCubic
+function smoothScrollFallback(targetY, duration = 1500, easingFn = null) {
+    const startY = window.scrollY || window.pageYOffset;
+    const distance = targetY - startY;
+    let startTime = null;
+
+    function step(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = easingFn ? easingFn(progress) : (progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2);
+        window.scrollTo(0, startY + distance * ease);
+        if (elapsed < duration) {
+            window.requestAnimationFrame(step);
+        }
+    }
+    window.requestAnimationFrame(step);
 }
 
 /* ==========================================================================

@@ -47,7 +47,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=20261104_v9">
+    <link rel="stylesheet" href="styles.css?v=20261129_v2">
 </head>
 
 <body class="bg-void">
@@ -177,15 +177,15 @@
                     <!-- Academic & Creative Highlights -->
                     <div class="editorial-stats-row">
                         <div class="stat-unit">
-                            <div class="stat-value">2029</div>
+                            <div class="stat-value" data-count="2029">2029</div>
                             <div class="stat-caption">Graduation Year</div>
                         </div>
                         <div class="stat-unit">
-                            <div class="stat-value">VIT</div>
+                            <div class="stat-value stat-vit-highlight" data-text="VIT">VIT</div>
                             <div class="stat-caption">Chennai Campus</div>
                         </div>
                         <div class="stat-unit">
-                            <div class="stat-value">8+</div>
+                            <div class="stat-value" data-count="8" data-suffix="+">8+</div>
                             <div class="stat-caption">Engineering Repos</div>
                         </div>
                     </div>
@@ -1005,7 +1005,7 @@
 
     <!-- Project Architecture Detail Modal -->
     <div class="modal-overlay" id="project-modal-overlay">
-        <div class="modal-card">
+        <div class="modal-card" data-lenis-prevent>
             <button class="modal-close-btn" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
             <div class="modal-body" id="modal-body"></div>
         </div>
@@ -1015,7 +1015,13 @@
     <div class="toast-container" id="toast-container"></div>
 
     <!-- JavaScript Engine -->
-    <script src="app.js?v=20261104_v9"></script>
+        <!-- Smooth Momentum Scroll & Advanced Cinematic Scroll Animations (Lenis + GSAP + ScrollTrigger) -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- JavaScript Engine -->
+    <script src="app.js?v=20261129_v2"></script>
 </body>
 
 </html>
